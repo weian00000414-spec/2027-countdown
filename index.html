@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恭喜發財・解凍倒數</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif
+}
+
+body{
+  background:
+    radial-gradient(circle at 50% 25%, #8e1010 0, #570606 38%, #250000 100%);
+  color:#ffd96a;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:radial-gradient(#ffd86b 1px,transparent 1px);
+  background-size:18px 18px;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:28px 18px 50px;
+  text-align:center
+}
+
+h1{
+  margin:0;
+  font-size:clamp(36px,7vw,76px);
+  font-weight:900;
+  text-shadow:0 4px 0 #6b0000,0 0 25px #ffbf32;
+}
+
+.subtitle{
+  font-size:clamp(18px,3vw,28px);
+  color:#fff0b0;
+  margin:8px 0 24px
+}
+
+.lantern{
+  font-size:52px;
+  animation:swing 2s ease-in-out infinite;
+  display:inline-block
+}
+
+@keyframes swing{
+  50%{transform:rotate(5deg)}
+}
+
+.card{
+  background:rgba(55,0,0,.72);
+  border:2px solid #d9a52c;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:
+    0 0 35px rgba(255,180,30,.2),
+    inset 0 0 30px rgba(255,200,40,.06);
+}
+
+.timer-label{
+  font-size:20px;
+  color:#ffe9a3
+}
+
+.timer{
+  font-family:"Consolas","Courier New",monospace;
+  font-size:clamp(52px,12vw,120px);
+  font-weight:900;
+  letter-spacing:4px;
+  margin:4px 0 8px;
+  color:#fff3bd;
+  text-shadow:0 0 18px #ffb300;
+}
+
+.status{
+  font-size:22px;
+  margin-bottom:18px;
+  color:#fff
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:15px 0
+}
+
+button{
+  font:inherit;
+  border-radius:10px;
+  border:1px solid #e2b93d;
+  padding:11px 16px;
+  cursor:pointer;
+  background:#a80e0e;
+  color:#ffe9a3;
+  font-weight:800
+}
+
+button:hover{
+  background:#d01818
+}
+
+.video-wrap{
+  position:relative;
+  width:100%;
+  max-width:900px;
+  margin:25px auto 0;
+  aspect-ratio:16/9;
+  border-radius:15px;
+  overflow:hidden;
+  border:2px solid #d9a52c;
+  background:#120000;
+}
+
+.video-wrap iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0
+}
+
+.hint{
+  font-size:14px;
+  color:#e8ce8a;
+  margin-top:10px
+}
+
+.success{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:rgba(90,0,0,.93);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.success.show{
+  display:flex
+}
+
+.success h2{
+  font-size:clamp(50px,12vw,130px);
+  margin:0;
+  color:#ffe15c;
+  text-shadow:0 0 30px #ff8c00
+}
+
+.success p{
+  font-size:clamp(22px,4vw,40px);
+  color:#fff
+}
+
+.coin{
+  position:fixed;
+  top:-50px;
+  z-index:25;
+  font-size:28px;
+  animation:fall linear forwards;
+  pointer-events:none
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg)
+  }
+}
+
+.small{
+  font-size:13px;
+  color:#c9a86b
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="lantern">🏮</div>
+
+  <h1>恭喜發財</h1>
+
+  <div class="subtitle">
+    🧧 2027 元旦・解凍倒數 🧧
+  </div>
+
+  <div class="card">
+
+    <div class="timer-label">
+      🔒 距離 2027 年元旦・解凍倒數
+    </div>
+
+    <div id="timer" class="timer">
+      00月00日00:00:00
+    </div>
+
+    <div id="status" class="status">
+      🎆 等待 2027 年到來
+    </div>
+
+    <div class="controls">
+      <button onclick="fullscreen()">⛶ 全螢幕</button>
+    </div>
+
+    <div class="video-wrap">
+
+      <iframe
+        width="1312"
+        height="795"
+        src="https://www.youtube.com/embed/b4SRZurGg1c"
+        title="劉德華Andy Lau-恭喜發財(Gong Xi Fa Cai)"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <div class="hint">
+      🎵 YouTube 影片嵌入播放｜
+      倒數目標：2027 年 1 月 1 日 00:00:00（台灣時間）
+    </div>
+
+  </div>
+
+  <div class="small">
+    祝您新年快樂・財源滾滾・2027 解凍成功 🧧
+  </div>
+
+</div>
+
+<div id="success" class="success">
+
+  <div>🧧 🏮 💰 🏮 🧧</div>
+
+  <h2>恭喜發財！</h2>
+
+  <p>
+    🎉 解凍成功！財源滾滾來！ 🎉
+  </p>
+
+  <button onclick="closeSuccess()">
+    關閉慶祝畫面
+  </button>
+
+</div>
+
+<script>
+
+const timerEl = document.getElementById("timer");
+const statusEl = document.getElementById("status");
+const successEl = document.getElementById("success");
+
+/*
+  2027 年 1 月 1 日 00:00:00
+  台灣時間 UTC+8
+*/
+const targetDate = new Date("2027-01-01T00:00:00+08:00");
+
+let finished = false;
+
+function pad(n){
+  return String(n).padStart(2,"0");
+}
+
+function render(){
+
+  const now = new Date();
+
+  let diff = targetDate.getTime() - now.getTime();
+
+  /*
+    倒數結束
+  */
+  if(diff <= 0){
+
+    diff = 0;
+
+    if(!finished){
+
+      finished = true;
+
+      statusEl.textContent =
+        "🎉 2027 年到了！解凍成功！";
+
+      showSuccess();
+    }
+  }
+
+  /*
+    將剩餘時間換算成：
+    月 / 日 / 時 / 分 / 秒
+
+    月份採平均每月 30.436875 天計算，
+    因此主要是視覺化倒數用途。
+  */
+
+  const totalSeconds =
+    Math.floor(diff / 1000);
+
+  const months =
+    Math.floor(
+      totalSeconds /
+      (30.436875 * 86400)
+    );
+
+  const afterMonths =
+    diff -
+    months *
+    30.436875 *
+    86400000;
+
+  const days =
+    Math.floor(
+      afterMonths / 86400000
+    );
+
+  const afterDays =
+    afterMonths -
+    days * 86400000;
+
+  const hours =
+    Math.floor(
+      afterDays / 3600000
+    );
+
+  const afterHours =
+    afterDays -
+    hours * 3600000;
+
+  const minutes =
+    Math.floor(
+      afterHours / 60000
+    );
+
+  const seconds =
+    Math.floor(
+      (afterHours % 60000) / 1000
+    );
+
+  timerEl.textContent =
+    `${pad(Math.max(0, Math.floor(months)))}月` +
+    `${pad(Math.max(0, days))}日` +
+    `${pad(Math.max(0, hours))}:` +
+    `${pad(Math.max(0, minutes))}:` +
+    `${pad(Math.max(0, seconds))}`;
+}
+
+
+/*
+  全螢幕
+*/
+function fullscreen(){
+
+  if(document.documentElement.requestFullscreen){
+
+    document.documentElement.requestFullscreen();
+
+  }
+
+}
+
+
+/*
+  2027 解凍成功動畫
+*/
+function showSuccess(){
+
+  successEl.classList.add("show");
+
+  for(let i = 0; i < 90; i++){
+
+    const c =
+      document.createElement("div");
+
+    c.className = "coin";
+
+    c.textContent =
+      ["🧧","💰","🪙","🎊","✨"]
+      [Math.floor(Math.random() * 5)];
+
+    c.style.left =
+      Math.random() * 100 + "vw";
+
+    c.style.animationDuration =
+      (2 + Math.random() * 4) + "s";
+
+    c.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(c);
+
+    setTimeout(() => {
+      c.remove();
+    },7000);
+
+  }
+
+}
+
+
+/*
+  關閉慶祝畫面
+*/
+function closeSuccess(){
+
+  successEl.classList.remove("show");
+
+}
+
+
+/*
+  啟動倒數
+*/
+render();
+
+setInterval(render,250);
+
+</script>
+
+</body>
+</html>
