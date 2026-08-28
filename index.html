@@ -1,17 +1,20 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>恭喜發財・解凍倒數</title>
+<title>恭喜發財・農曆新年倒數</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 html,body{
   margin:0;
   min-height:100%;
-  font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif
+  font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;
 }
 
 body{
@@ -35,30 +38,34 @@ body:before{
   max-width:1100px;
   margin:auto;
   padding:28px 18px 50px;
-  text-align:center
+  text-align:center;
 }
 
 h1{
   margin:0;
   font-size:clamp(36px,7vw,76px);
   font-weight:900;
-  text-shadow:0 4px 0 #6b0000,0 0 25px #ffbf32;
+  text-shadow:
+    0 4px 0 #6b0000,
+    0 0 25px #ffbf32;
 }
 
 .subtitle{
   font-size:clamp(18px,3vw,28px);
   color:#fff0b0;
-  margin:8px 0 24px
+  margin:8px 0 24px;
 }
 
 .lantern{
   font-size:52px;
   animation:swing 2s ease-in-out infinite;
-  display:inline-block
+  display:inline-block;
 }
 
 @keyframes swing{
-  50%{transform:rotate(5deg)}
+  50%{
+    transform:rotate(5deg);
+  }
 }
 
 .card{
@@ -73,23 +80,32 @@ h1{
 
 .timer-label{
   font-size:20px;
-  color:#ffe9a3
+  color:#ffe9a3;
+}
+
+.countdown-title{
+  font-size:clamp(24px,5vw,48px);
+  font-weight:900;
+  color:#ffe9a3;
+  text-shadow:0 0 15px #ffb300;
+  margin-top:10px;
 }
 
 .timer{
   font-family:"Consolas","Courier New",monospace;
-  font-size:clamp(52px,12vw,120px);
+  font-size:clamp(48px,11vw,110px);
   font-weight:900;
-  letter-spacing:4px;
+  letter-spacing:3px;
   margin:4px 0 8px;
   color:#fff3bd;
   text-shadow:0 0 18px #ffb300;
+  white-space:nowrap;
 }
 
 .status{
   font-size:22px;
   margin-bottom:18px;
-  color:#fff
+  color:#fff;
 }
 
 .controls{
@@ -97,7 +113,7 @@ h1{
   gap:10px;
   justify-content:center;
   flex-wrap:wrap;
-  margin:15px 0
+  margin:15px 0;
 }
 
 button{
@@ -108,11 +124,11 @@ button{
   cursor:pointer;
   background:#a80e0e;
   color:#ffe9a3;
-  font-weight:800
+  font-weight:800;
 }
 
 button:hover{
-  background:#d01818
+  background:#d01818;
 }
 
 .video-wrap{
@@ -132,13 +148,13 @@ button:hover{
   inset:0;
   width:100%;
   height:100%;
-  border:0
+  border:0;
 }
 
 .hint{
   font-size:14px;
   color:#e8ce8a;
-  margin-top:10px
+  margin-top:10px;
 }
 
 .success{
@@ -154,19 +170,19 @@ button:hover{
 }
 
 .success.show{
-  display:flex
+  display:flex;
 }
 
 .success h2{
   font-size:clamp(50px,12vw,130px);
   margin:0;
   color:#ffe15c;
-  text-shadow:0 0 30px #ff8c00
+  text-shadow:0 0 30px #ff8c00;
 }
 
 .success p{
   font-size:clamp(22px,4vw,40px);
-  color:#fff
+  color:#fff;
 }
 
 .coin{
@@ -175,18 +191,48 @@ button:hover{
   z-index:25;
   font-size:28px;
   animation:fall linear forwards;
-  pointer-events:none
+  pointer-events:none;
 }
 
 @keyframes fall{
   to{
-    transform:translateY(110vh) rotate(720deg)
+    transform:translateY(110vh) rotate(720deg);
   }
 }
 
 .small{
   font-size:13px;
-  color:#c9a86b
+  color:#c9a86b;
+}
+
+
+/* 手機版 */
+@media(max-width:600px){
+
+  .container{
+    padding:20px 10px 40px;
+  }
+
+  .card{
+    padding:16px 10px;
+  }
+
+  .timer{
+    font-size:clamp(34px,10vw,60px);
+    letter-spacing:1px;
+  }
+
+  .countdown-title{
+    font-size:26px;
+  }
+
+  .timer-label{
+    font-size:17px;
+  }
+
+  .status{
+    font-size:18px;
+  }
 }
 </style>
 </head>
@@ -200,13 +246,17 @@ button:hover{
   <h1>恭喜發財</h1>
 
   <div class="subtitle">
-    🧧 2027 元旦・解凍倒數 🧧
+    🧧 2027 農曆新年・解凍倒數 🧧
   </div>
 
   <div class="card">
 
     <div class="timer-label">
-      🔒 距離 2027 年元旦・解凍倒數
+      🔒 農曆正月初一・新年倒數
+    </div>
+
+    <div class="countdown-title">
+      距離農曆新年還有
     </div>
 
     <div id="timer" class="timer">
@@ -214,11 +264,15 @@ button:hover{
     </div>
 
     <div id="status" class="status">
-      🎆 等待 2027 年到來
+      🧧 等待農曆新年到來
     </div>
 
     <div class="controls">
-      <button onclick="fullscreen()">⛶ 全螢幕</button>
+
+      <button onclick="fullscreen()">
+        ⛶ 全螢幕
+      </button>
+
     </div>
 
     <div class="video-wrap">
@@ -238,25 +292,33 @@ button:hover{
 
     <div class="hint">
       🎵 YouTube 影片嵌入播放｜
-      倒數目標：2027 年 1 月 1 日 00:00:00（台灣時間）
+      倒數目標：2027 年 2 月 6 日 00:00:00
+      （農曆正月初一・台灣時間）
     </div>
 
   </div>
 
   <div class="small">
-    祝您新年快樂・財源滾滾・2027 解凍成功 🧧
+    祝您新年快樂・財源滾滾・2027 羊年大吉 🧧
   </div>
 
 </div>
 
+
+<!-- 新年到來慶祝畫面 -->
+
 <div id="success" class="success">
 
-  <div>🧧 🏮 💰 🏮 🧧</div>
+  <div>
+    🧧 🏮 💰 🏮 🧧
+  </div>
 
-  <h2>恭喜發財！</h2>
+  <h2>
+    恭喜發財！
+  </h2>
 
   <p>
-    🎉 解凍成功！財源滾滾來！ 🎉
+    🎉 農曆新年到了！解凍成功！財源滾滾來！ 🎉
   </p>
 
   <button onclick="closeSuccess()">
@@ -265,114 +327,258 @@ button:hover{
 
 </div>
 
+
 <script>
 
-const timerEl = document.getElementById("timer");
-const statusEl = document.getElementById("status");
-const successEl = document.getElementById("success");
-
 /*
-  2027 年 1 月 1 日 00:00:00
-  台灣時間 UTC+8
+==================================================
+  2027 農曆新年倒數
+==================================================
+
+2027 農曆正月初一
+＝ 國曆 2027 年 2 月 6 日
+
+台灣時間 UTC+8
+==================================================
 */
-const targetDate = new Date("2027-01-01T00:00:00+08:00");
+
+const targetDate =
+  new Date("2027-02-06T00:00:00+08:00");
+
+const timerEl =
+  document.getElementById("timer");
+
+const statusEl =
+  document.getElementById("status");
+
+const successEl =
+  document.getElementById("success");
 
 let finished = false;
 
-function pad(n){
-  return String(n).padStart(2,"0");
+
+/*
+  補零
+
+  例如：
+  1 → 01
+  9 → 09
+  12 → 12
+*/
+
+function pad(number){
+
+  return String(number).padStart(2,"0");
+
 }
+
+
+/*
+==================================================
+  計算「真正的年月日時分秒」
+
+  不使用平均月份。
+
+  例如：
+
+  2026/08/28
+  ↓
+  2027/02/06
+
+  會按照實際月份：
+  8月 → 9月 → 10月 → 11月 → 12月
+       → 1月 → 2月
+
+  計算剩餘幾個完整月份。
+==================================================
+*/
+
+function calculateRemaining(now,target){
+
+  let months = 0;
+
+  /*
+    先從現在時間開始，
+    一個月一個月往後增加。
+
+    注意：
+    不直接用 30 天當作一個月。
+  */
+
+  let cursor = new Date(now);
+
+  while(true){
+
+    let next =
+      new Date(cursor);
+
+    next.setMonth(
+      next.getMonth() + 1
+    );
+
+    /*
+      如果增加一個月後
+      已經超過目標日期，
+      就停止。
+    */
+
+    if(next > target){
+
+      break;
+
+    }
+
+    months++;
+
+    cursor = next;
+  }
+
+
+  /*
+    計算剩餘天數
+  */
+
+  const remainingAfterMonths =
+    target.getTime() -
+    cursor.getTime();
+
+  let days =
+    Math.floor(
+      remainingAfterMonths /
+      86400000
+    );
+
+
+  /*
+    剩餘時間
+  */
+
+  let remainder =
+    remainingAfterMonths -
+    days * 86400000;
+
+
+  let hours =
+    Math.floor(
+      remainder / 3600000
+    );
+
+  remainder -=
+    hours * 3600000;
+
+
+  let minutes =
+    Math.floor(
+      remainder / 60000
+    );
+
+  remainder -=
+    minutes * 60000;
+
+
+  let seconds =
+    Math.floor(
+      remainder / 1000
+    );
+
+
+  return {
+    months,
+    days,
+    hours,
+    minutes,
+    seconds
+  };
+
+}
+
+
+/*
+==================================================
+  更新倒數
+==================================================
+*/
 
 function render(){
 
-  const now = new Date();
+  const now =
+    new Date();
 
-  let diff = targetDate.getTime() - now.getTime();
+  let diff =
+    targetDate.getTime() -
+    now.getTime();
+
 
   /*
     倒數結束
   */
-  if(diff <= 0){
 
-    diff = 0;
+  if(diff <= 0){
 
     if(!finished){
 
       finished = true;
 
+      timerEl.textContent =
+        "00月00日00:00:00";
+
       statusEl.textContent =
-        "🎉 2027 年到了！解凍成功！";
+        "🎉 農曆新年到了！恭喜發財！";
 
       showSuccess();
+
     }
+
+    return;
   }
 
-  /*
-    將剩餘時間換算成：
-    月 / 日 / 時 / 分 / 秒
 
-    月份採平均每月 30.436875 天計算，
-    因此主要是視覺化倒數用途。
+  /*
+    真正年月日計算
   */
 
-  const totalSeconds =
-    Math.floor(diff / 1000);
-
-  const months =
-    Math.floor(
-      totalSeconds /
-      (30.436875 * 86400)
+  const remaining =
+    calculateRemaining(
+      now,
+      targetDate
     );
 
-  const afterMonths =
-    diff -
-    months *
-    30.436875 *
-    86400000;
 
-  const days =
-    Math.floor(
-      afterMonths / 86400000
-    );
+  /*
+    顯示：
 
-  const afterDays =
-    afterMonths -
-    days * 86400000;
+    05月09日12:35:20
 
-  const hours =
-    Math.floor(
-      afterDays / 3600000
-    );
+    代表：
 
-  const afterHours =
-    afterDays -
-    hours * 3600000;
-
-  const minutes =
-    Math.floor(
-      afterHours / 60000
-    );
-
-  const seconds =
-    Math.floor(
-      (afterHours % 60000) / 1000
-    );
+    5 個完整月份
+    9 天
+    12 小時
+    35 分鐘
+    20 秒
+  */
 
   timerEl.textContent =
-    `${pad(Math.max(0, Math.floor(months)))}月` +
-    `${pad(Math.max(0, days))}日` +
-    `${pad(Math.max(0, hours))}:` +
-    `${pad(Math.max(0, minutes))}:` +
-    `${pad(Math.max(0, seconds))}`;
+    `${pad(remaining.months)}月` +
+    `${pad(remaining.days)}日` +
+    `${pad(remaining.hours)}:` +
+    `${pad(remaining.minutes)}:` +
+    `${pad(remaining.seconds)}`;
+
 }
 
 
 /*
+==================================================
   全螢幕
+==================================================
 */
+
 function fullscreen(){
 
-  if(document.documentElement.requestFullscreen){
+  if(
+    document.documentElement.requestFullscreen
+  ){
 
     document.documentElement.requestFullscreen();
 
@@ -382,37 +588,64 @@ function fullscreen(){
 
 
 /*
-  2027 解凍成功動畫
+==================================================
+  新年到來慶祝動畫
+==================================================
 */
+
 function showSuccess(){
 
   successEl.classList.add("show");
 
+
   for(let i = 0; i < 90; i++){
 
-    const c =
+    const coin =
       document.createElement("div");
 
-    c.className = "coin";
+    coin.className =
+      "coin";
 
-    c.textContent =
-      ["🧧","💰","🪙","🎊","✨"]
-      [Math.floor(Math.random() * 5)];
+    coin.textContent =
+      [
+        "🧧",
+        "💰",
+        "🪙",
+        "🎊",
+        "✨"
+      ][
+        Math.floor(
+          Math.random() * 5
+        )
+      ];
 
-    c.style.left =
+
+    coin.style.left =
       Math.random() * 100 + "vw";
 
-    c.style.animationDuration =
-      (2 + Math.random() * 4) + "s";
 
-    c.style.animationDelay =
-      Math.random() * 1.5 + "s";
+    coin.style.animationDuration =
+      (
+        2 +
+        Math.random() * 4
+      ) + "s";
 
-    document.body.appendChild(c);
 
-    setTimeout(() => {
-      c.remove();
-    },7000);
+    coin.style.animationDelay =
+      (
+        Math.random() * 1.5
+      ) + "s";
+
+
+    document.body.appendChild(
+      coin
+    );
+
+
+    setTimeout(
+      () => coin.remove(),
+      7000
+    );
 
   }
 
@@ -420,23 +653,41 @@ function showSuccess(){
 
 
 /*
+==================================================
   關閉慶祝畫面
+==================================================
 */
+
 function closeSuccess(){
 
-  successEl.classList.remove("show");
+  successEl.classList.remove(
+    "show"
+  );
 
 }
 
 
 /*
-  啟動倒數
+==================================================
+  啟動
+==================================================
 */
+
 render();
 
-setInterval(render,250);
+
+/*
+  每 250 毫秒更新一次
+  確保秒數顯示即時
+*/
+
+setInterval(
+  render,
+  250
+);
 
 </script>
 
 </body>
 </html>
+```
